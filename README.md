@@ -20,10 +20,12 @@ cp .env.example .env
 ```
 
 Key variables used by the application:
-- `DB_NAME`, `DB_URL`, `DB_LOGIN`, `DB_PASSWORD` — PostgreSQL connection settings
+- `DB_URL` — JDBC URL for a local Maven or IDE run
+- `DOCKER_DB_URL` — JDBC URL used by the `docker` profile
+- `DB_NAME`, `DB_LOGIN`, `DB_PASSWORD` — PostgreSQL connection settings
 - `JWT_ACCESS`, `JWT_REFRESH` — access and refresh token lifetimes (in milliseconds)
 - `JWT_PRIVATE_KEY_PATH`, `JWT_PUBLIC_KEY_PATH` — paths to the RSA key files
-- `USER_SERVICE_URL` — base URL of the User Service
+- `USER_SERVICE_URL` — base URL of the User Service. Leave it unset to use `http://localhost:8081` when running with Maven or `http://host.docker.internal:8081` with this Compose file. The infrastructure stack uses `http://user-service:8081` on its shared network.
 
 ### 2. Generate RSA Key Pair
 
@@ -41,15 +43,16 @@ openssl rsa -pubout -in keys/private_key.pem -out keys/public_key.pem
 
 ### 3. Run the Application
 
-Using Docker Compose:
+Docker Compose activates the `docker` profile and connects to PostgreSQL at `postgres:5432` on the Compose network.
 
 ```bash
 docker-compose up --build
 ```
 
-Or locally with Maven (requires a running PostgreSQL instance):
+For a local Maven run, start PostgreSQL on host port 5433. The default Spring profile is `local` and uses `DB_URL` from the local environment or .env file. To use the database from this Compose file, run:
 
 ```bash
+docker compose up -d postgres
 ./mvnw spring-boot:run
 ```
 

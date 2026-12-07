@@ -25,8 +25,9 @@
       volumes:
         - ./keys:/app/keys:ro
       environment:
-        USER_SERVICE_URL: http://localhost:8081
+        USER_SERVICE_URL: ${USER_SERVICE_URL:-http://host.docker.internal:8081}
         SPRING_PROFILES_ACTIVE: docker
+        DOCKER_DB_URL: ${DOCKER_DB_URL}
         SPRING_DATASOURCE_USERNAME: ${DB_LOGIN}
         SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
         JWT_ACCESS: ${JWT_ACCESS}

@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/${DB_NAME}
+    url: ${DB_URL}
   jpa:
     show-sql: true
     properties:

@@ -7,7 +7,6 @@ import com.innowise.authservice.exception.UserAlreadyExistsException;
 import com.innowise.authservice.exception.UserServiceBadRequestException;
 import com.innowise.authservice.exception.UserServiceException;
 import com.innowise.authservice.service.JwtService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -22,10 +21,10 @@ public class UserServiceClient {
 
     private final RestClient restClient;
     private final Supplier<String> tokenProvider;
-   @Autowired
+
     public UserServiceClient(RestClient restClient, Supplier<String> tokenProvider) {
-       this.tokenProvider = tokenProvider;
-       this.restClient = restClient;
+        this.tokenProvider = tokenProvider;
+        this.restClient = restClient;
     }
 
     public AuthResponseDto createUser(UserCreateRequestDto requestDto) {

@@ -13,10 +13,10 @@ import java.util.function.Supplier;
 
 @Configuration
 public class RestClientConfig {
-    @Value("${application.client.user-service.url}")
-    private String userServiceUrl;
+
     @Bean
-    public RestClient userServiceRestClient(){
+    public RestClient userServiceRestClient(
+            @Value("${application.client.user-service.url}") String userServiceUrl) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofSeconds(3));
         factory.setReadTimeout(Duration.ofSeconds(5));
